@@ -32,6 +32,22 @@ if ('IntersectionObserver' in window && !motionReduced) {
 
 // Guides: these are introductory, responsible explanations; no unauthorized access instructions.
 const guides = {
+  storage: {
+    category: 'Hardware', title: 'RAM ou SSD?',
+    sections: [
+      ['Enquanto você edita', 'O editor mantém dados de trabalho na RAM. Ela é rápida e temporária. Muitas abas e programas abertos ao mesmo tempo disputam esse espaço.'],
+      ['Depois de salvar', 'Ao salvar um documento no SSD, você grava uma cópia que continua lá depois de desligar o computador. Mais armazenamento permite guardar mais arquivos.'],
+      ['Experimente', 'Abra o monitor de tarefas e observe o uso de memória ao abrir e fechar um aplicativo. Compare com o espaço livre na unidade de armazenamento.']
+    ]
+  },
+  units: {
+    category: 'Redes', title: 'Quanto demora um download?',
+    sections: [
+      ['Uma letra faz diferença', 'O b de Mb representa bits. O B de MB representa bytes. Cada byte tem oito bits.'],
+      ['Faça a conta', 'Uma conexão de 80 Mbps transfere, no máximo teórico, 10 MB por segundo. Um arquivo de 250 MB levaria 25 segundos nesse ritmo.'],
+      ['E na prática?', 'Outros aparelhos podem dividir a conexão. O sinal do Wi-Fi, o servidor e os dados de controle da transmissão também influenciam o tempo final.']
+    ]
+  },
   etica: {
     category:'CYBERSECURITY / GUIDE 01', title:'Hacking ético: por onde começar?',
     sections:[
@@ -96,7 +112,10 @@ function openGuide(id) {
     block.innerHTML = /<\w/.test(content) ? content : `<p>${content}</p>`;
     body.append(block);
   }
-  if (guideDialog.showModal) guideDialog.showModal();
+  currentGuide = id;
+  refreshTrack();
+  guideDialog.showModal();
+  guideDialog.scrollTop = 0;
 };
 $$('.guide-card').forEach(card => card.addEventListener('click', () => openGuide(card.dataset.guide)));
 $$('[data-close-modal]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
@@ -104,17 +123,113 @@ $$('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (e
 
 // Filter + actual search for guide titles, descriptions and categories.
 let selectedFilter = 'todos';
-function updateGuides(){
-  const search = $('#search-guide').value.trim().toLocaleLowerCase('pt-BR');
+const progressKey = 'vns.read.v1';
+let currentGuide;
+let read = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(progressKey));
+  if (Array.isArray(saved)) read = new Set(saved.filter(id => Object.hasOwn(guides, id)));
+} catch { /* Reading still works when storage is blocked. */ }
+
+function refreshTrack() {
+  const total = Object.keys(guides).length;
+  $('#reading').max = total;
+  $('#reading').value = read.size;
+  $('#count').textContent = read.size + ' de ' + total + ' lidos';
+  $('#mark').textContent = read.has(currentGuide) ? 'Desmarcar leitura' : 'Marcar como lido ✓';
+  $('#resume').textContent = read.size === total ? 'Revisar →' : read.size ? 'Continuar →' : 'Começar →';
+  $$('.guide-card').forEach(card => {
+    const done = read.has(card.dataset.guide);
+    card.classList.toggle('done', done);
+    $('.guide-action', card).textContent = done ? '✓ Lido · Revisar' : 'Ler guia ↗';
+  });
+}
+
+function normalizeText(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function updateGuides() {
+  const term = normalizeText($('#search-guide').value.trim());
   let shown = 0;
   $$('.guide-card').forEach(card => {
-    const matchesFilter = selectedFilter === 'todos' || card.dataset.category === selectedFilter;
-    const matchesSearch = card.textContent.toLocaleLowerCase('pt-BR').includes(search);
-    card.hidden = !(matchesFilter && matchesSearch);
+    const {category, guide} = card.dataset;
+    const body = guides[guide].sections.flat().join(' ').replace(/<[^>]*>/g, ' ');
+    const matches = normalizeText($('strong',card).textContent + ' ' + card.children[3].textContent + ' ' + guides[guide].category + ' ' + body).includes(term);
+    card.hidden = !matches || (selectedFilter !== 'todos' && category !== selectedFilter)
+      || ($('#pending').checked && read.has(guide));
     if (!card.hidden) shown++;
   });
   $('#empty-results').hidden = shown > 0;
 }
+
+$('#pending').onchange = updateGuides;
+$('#reset-search').onclick = () => {
+  $('#pending').checked = false;
+  $('#search-guide').value = '';
+  setFilter('todos');
+  $('#search-guide').focus();
+};
+$('#resume').onclick = () => {
+  const cards = $$('.guide-card');
+  (cards.find(card => !read.has(card.dataset.guide)) || cards[0]).click();
+};
+$('#mark').onclick = () => {
+  if (read.has(currentGuide)) read.delete(currentGuide);
+  else read.add(currentGuide);
+  try { localStorage.setItem(progressKey, JSON.stringify([...read])); } catch { /* session only */ }
+  refreshTrack();
+  updateGuides();
+  guideDialog.close();
+  if ($('#pending').checked) $('#resume').focus();
+};
+refreshTrack();
+
+const quiz = [
+  ['Onde fica o arquivo salvo quando o computador desliga?', ['Na RAM', 'No SSD', 'No processador'], 1, 'O SSD mantém os dados mesmo sem energia.'],
+  ['Qual é a taxa teórica de uma conexão de 80 Mbps em MB/s?', ['10 MB/s', '80 MB/s', '640 MB/s'], 0, 'Cada byte tem oito bits. Divida 80 por 8.'],
+  ['Que componente executa as instruções dos programas?', ['A fonte', 'O SSD', 'A CPU'], 2, 'A CPU interpreta e executa instruções.'],
+  ['Na simulação, qual a corrente com 6 V e 300 Ω?', ['2 A', '0,02 A', '50 A'], 1, 'Pela Lei de Ohm, 6 dividido por 300 resulta em 0,02 A.']
+];
+let round = 0, score = 0;
+const advance = $('#advance');
+function renderQuestion() {
+  const finished = round === quiz.length;
+  $('#choices').replaceChildren();
+  $('#feedback').textContent = '';
+  $('#step').textContent = finished ? 'Resultado' : 'Questão 0' + (round + 1) + ' / 0' + quiz.length;
+  $('.ticks').replaceChildren(...quiz.map((_, i) => document.createElement(i < round ? 'b' : 'i')));
+  advance.hidden = !finished;
+  advance.textContent = finished ? 'Tentar de novo ↻' : round === quiz.length - 1 ? 'Ver resultado →' : 'Próxima →';
+  if (finished) {
+    $('#question').textContent = 'Você acertou ' + score + ' de ' + quiz.length + '!';
+    return;
+  }
+  const [prompt, options, correct, explanation] = quiz[round];
+  $('#question').textContent = prompt;
+  options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.textContent = 'ABC'[index] + '  ·  ' + option;
+    button.onclick = () => {
+      const right = index === correct;
+      if (right) score++;
+      $$('#choices button').forEach((item, i) => {
+        item.disabled = true;
+        if (i === correct) item.classList.add('correct');
+      });
+      $('#feedback').textContent = (right ? 'Acertou! ' : 'Resposta correta — ' + options[correct] + '. ') + explanation;
+      advance.hidden = false;
+      advance.focus({preventScroll:true});
+    };
+    $('#choices').append(button);
+  });
+}
+advance.onclick = () => {
+  if (++round > quiz.length) round = score = 0;
+  renderQuestion();
+  $('#question').focus({preventScroll:true});
+};
+renderQuestion();
 function setFilter(filter) {
   selectedFilter = filter;
   $$('.filter-btn').forEach(button => {

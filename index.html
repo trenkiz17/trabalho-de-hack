@@ -38,13 +38,13 @@
       <div class="container hero-layout">
         <div class="hero-content reveal">
           <div class="eyebrow"><span class="blink-dot"></span> VNS.CO / TECH & SECURITY</div>
-          <h1 id="hero-title">Conhecimento que <span class="gold-text">conecta.</span><br>Tecnologia que <span class="outline-text">protege.</span></h1>
-          <p class="hero-lead">Hacking ético, segurança digital, redes, manutenção de computadores e eletricidade básica. Tudo em um só universo para aprender, explorar e construir.</p>
+          <h1 id="hero-title">Do primeiro <span class="gold-text">clique</span><br>ao primeiro <span class="outline-text">circuito.</span></h1>
+          <p class="hero-lead">Descubra como um computador funciona, por onde os dados passam e o que acontece em um circuito. Leia no seu ritmo e teste o que aprendeu.</p>
           <div class="hero-actions">
             <a href="#conteudos" class="btn btn-gold">Explorar conteúdos <span aria-hidden="true">↗</span></a>
-            <a href="#areas" class="btn btn-outline">Conheça nossas áreas <span aria-hidden="true">↓</span></a>
+            <a href="#desafio" class="btn btn-outline">Fazer o desafio <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-note"><span>●</span> APRENDIZADO • SEGURANÇA • INOVAÇÃO</div>
+          <div class="hero-note"><span>●</span> 8 GUIAS • 4 QUESTÕES • 1 SIMULADOR</div>
         </div>
         <div class="hero-visual reveal" aria-label="Painel visual VNS.CO com marca espacial e temas tecnológicos">
           <div class="visual-top"><span class="mono">VNS // SYSTEMS</span><span class="online-status"><span></span> EXPLORATION MODE</span></div>
@@ -75,7 +75,13 @@
 
     <section id="conteudos" class="section learning-section">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="section-label">02 / BASE DE CONHECIMENTO</p><h2>Explore. Aprenda.<br><span class="gold-text">Evolua.</span></h2></div><p>Guias introdutórios de verdade para começar pelos conceitos certos. Clique em um tema para ler.</p></div>
+        <div class="section-heading reveal"><div><p class="section-label">02 / BASE DE CONHECIMENTO</p><h2>Explore. Aprenda.<br><span class="gold-text">Evolua.</span></h2></div><p>Escolha um tema e marque os guias que já leu. Seu progresso fica neste navegador.</p></div>
+        <div class="track">
+          <div><label for="reading">Sua trilha</label> <strong id="count" aria-live="polite"></strong>
+            <progress id="reading" max="8" value="0"></progress></div>
+          <label><input type="checkbox" id="pending"> Só pendentes</label>
+          <button id="resume" class="btn btn-gold">Continuar →</button>
+        </div>
         <div class="learning-controls reveal">
           <div class="filter-list" role="group" aria-label="Filtrar conteúdos">
             <button class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>
@@ -93,8 +99,15 @@
           <button type="button" class="guide-card reveal" data-category="redes" data-guide="cabos"><span class="guide-meta"><span>NETWORK / 04</span><span>4 MIN</span></span><span class="guide-icon">⇄</span><strong>Introdução ao cabeamento</strong><span>Cabos de rede, conectores e organização.</span><span class="guide-action">Ler guia <b>↗</b></span></button>
           <button type="button" class="guide-card reveal" data-category="hardware" data-guide="hardware"><span class="guide-meta"><span>HARDWARE / 05</span><span>4 MIN</span></span><span class="guide-icon">▣</span><strong>Conheça as peças do PC</strong><span>CPU, RAM, SSD, fonte e suas funções.</span><span class="guide-action">Ler guia <b>↗</b></span></button>
           <button type="button" class="guide-card reveal" data-category="eletrica" data-guide="ohm"><span class="guide-meta"><span>ELECTRIC / 06</span><span>5 MIN</span></span><span class="guide-icon">ϟ</span><strong>Eletricidade e Lei de Ohm</strong><span>Entenda volts, amperes, ohms e potência.</span><span class="guide-action">Ler guia <b>↗</b></span></button>
+          <button class="guide-card" data-guide="storage" data-category="hardware"><span class="guide-meta"><span>HARDWARE / 07</span><span>1 MIN</span></span><span class="guide-icon">◫</span><strong>RAM ou SSD?</strong><span>O que muda entre abrir e salvar um arquivo.</span><span class="guide-action">Ler guia ↗</span></button>
+          <button class="guide-card" data-guide="units" data-category="redes"><span class="guide-meta"><span>NETWORK / 08</span><span>1 MIN</span></span><span class="guide-icon">⇣</span><strong>Quanto demora um download?</strong><span>Entenda a diferença entre Mbps e MB/s.</span><span class="guide-action">Ler guia ↗</span></button>
         </div>
-        <p class="empty-results" id="empty-results" hidden>Nenhum guia encontrado. Tente outro termo ou categoria.</p>
+        <p class="empty-results" id="empty-results" hidden>Nenhum guia encontrado. <button id="reset-search" class="btn btn-outline">Limpar filtros</button></p>
+        <div id="desafio">
+          <div><p class="section-label">VNS.CO / DESAFIO</p><h3 id="step"></h3><div class="ticks" aria-hidden="true"></div></div>
+          <div><h3 id="question" tabindex="-1"></h3><div id="choices"></div>
+            <p id="feedback" role="status"></p><button class="btn btn-gold" id="advance" hidden>Próxima →</button></div>
+        </div>
         <p class="library-note"><span>✦</span> Conteúdo educacional introdutório. Hacking ético exige autorização; eletricidade exige cuidados e supervisão adequada.</p>
       </div>
     </section>
@@ -120,7 +133,7 @@
       <div class="container about-layout"><div class="about-symbol reveal" aria-hidden="true"><img src="assets/vns-logo-recorte.webp" alt=""><span class="symbol-caption">VNS.CO / BEYOND LIMITS</span></div><div class="about-copy reveal"><p class="section-label">04 / QUEM SOMOS</p><h2>Curiosidade é o começo. <span class="muted">Conhecimento é o caminho.</span></h2><p>A VNS.CO é apresentada aqui como um espaço dedicado ao universo da tecnologia. Da defesa digital aos fundamentos da eletricidade, a proposta é reunir informação clara, ideias práticas e aprendizado responsável.</p><p>O objetivo é facilitar o primeiro contato com temas técnicos e incentivar o desenvolvimento de novas habilidades.</p><div class="about-pills"><span>SEGURANÇA</span><span>CONHECIMENTO</span><span>TECNOLOGIA</span></div></div></div>
     </section>
 
-    <section class="section faq-section" id="perguntas"><div class="container faq-layout"><div class="reveal"><p class="section-label">05 / DÚVIDAS FREQUENTES</p><h2>Antes de <span class="gold-text">começar.</span></h2><p>Duas respostas importantes para quem está entrando nessa área.</p></div><div class="faq-list reveal"><details><summary>O que é hacking ético? <span>+</span></summary><p>É avaliar a segurança de sistemas e redes com autorização explícita e limites definidos. O objetivo é encontrar e corrigir riscos, não invadir ou causar danos.</p></details><details><summary>Posso praticar eletricidade básica em casa? <span>+</span></summary><p>Você pode estudar a teoria e montar circuitos didáticos de baixa tensão com componentes apropriados e supervisão. Não abra equipamentos ligados à tomada nem intervenha em instalações energizadas.</p></details><details><summary>Os guias são para iniciantes? <span>+</span></summary><p>Sim. Os conteúdos do site são introdutórios e explicam conceitos essenciais com linguagem acessível, sem exigir experiência prévia.</p></details></div></div></section>
+    <section class="section faq-section" id="perguntas"><div class="container faq-layout"><div class="reveal"><p class="section-label">05 / DÚVIDAS FREQUENTES</p><h2>Antes de <span class="gold-text">começar.</span></h2><p>Três respostas importantes para quem está entrando nessa área.</p></div><div class="faq-list reveal"><details><summary>O que é hacking ético? <span>+</span></summary><p>É avaliar a segurança de sistemas e redes com autorização explícita e limites definidos. O objetivo é encontrar e corrigir riscos, não invadir ou causar danos.</p></details><details><summary>Posso praticar eletricidade básica em casa? <span>+</span></summary><p>Você pode estudar a teoria e montar circuitos didáticos de baixa tensão com componentes apropriados e supervisão. Não abra equipamentos ligados à tomada nem intervenha em instalações energizadas.</p></details><details><summary>Os guias são para iniciantes? <span>+</span></summary><p>Sim. Os conteúdos do site são introdutórios e explicam conceitos essenciais com linguagem acessível, sem exigir experiência prévia.</p></details></div></div></section>
 
     <section id="contato" class="section contact-section">
       <div class="container contact-wrap reveal"><div class="contact-copy"><p class="section-label">06 / FALE COM A VNS.CO</p><h2>Tem um projeto,<br>uma dúvida ou uma <span class="gold-text">ideia?</span></h2><p>Conte qual área desperta seu interesse. Prepare uma mensagem organizada para enviar pelo canal que preferir.</p><div class="contact-mark">✦ <span>CONHECIMENTO NÃO TEM FRONTEIRAS.</span></div></div>
@@ -129,7 +142,7 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-main"><a class="footer-brand" href="#inicio">VNS<span>.</span>CO <small>✦</small></a><p>SEGURANÇA DIGITAL. REDES.<br>HARDWARE. ELETRICIDADE.</p><a href="#inicio" class="footer-top-link">VOLTAR AO TOPO ↑</a></div><div class="container footer-sub"><span>© <span id="year"></span> VNS.CO — SITE DEMONSTRATIVO</span><span>APRENDA COM CURIOSIDADE. PRATIQUE COM RESPONSABILIDADE.</span></div></footer>
-  <dialog id="guide-dialog" class="modal guide-modal" aria-labelledby="guide-modal-title"><div class="modal-top"><span class="mono">VNS.CO / BASE DE CONHECIMENTO</span><button class="modal-close" data-close-modal type="button" aria-label="Fechar guia">×</button></div><span id="guide-modal-label" class="guide-dialog-label"></span><h2 id="guide-modal-title"></h2><div id="guide-modal-body" class="guide-dialog-body"></div><button class="btn btn-outline modal-end" data-close-modal type="button">Voltar aos guias ←</button></dialog>
+  <dialog id="guide-dialog" class="modal guide-modal" aria-labelledby="guide-modal-title"><div class="modal-top"><span class="mono">VNS.CO / BASE DE CONHECIMENTO</span><button class="modal-close" data-close-modal type="button" aria-label="Fechar guia">×</button></div><span id="guide-modal-label" class="guide-dialog-label"></span><h2 id="guide-modal-title"></h2><div id="guide-modal-body" class="guide-dialog-body"></div><button id="mark" class="btn btn-gold modal-end">Marcar como lido</button> <button class="btn btn-outline modal-end" data-close-modal type="button">Voltar aos guias ←</button></dialog>
   <dialog id="contact-dialog" class="modal contact-dialog" aria-labelledby="contact-dialog-title"><div class="modal-top"><span class="mono">VNS.CO / MENSAGEM</span><button type="button" data-close-modal class="modal-close" aria-label="Fechar mensagem">×</button></div><h2 id="contact-dialog-title">Sua mensagem está pronta.</h2><p>Copie o texto e compartilhe pelo seu aplicativo ou e-mail.</p><pre id="contact-message-output" tabindex="0"></pre><button id="copy-message" class="btn btn-gold" type="button">Copiar mensagem ↗</button></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

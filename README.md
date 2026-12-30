@@ -1,33 +1,22 @@
-# VNS.CO | Tecnologia, segurança e eletricidade
+# VNS.CO • Tecnologia para iniciantes
 
-Site responsivo com identidade visual preta e dourada, estrela e planeta Vênus. Versão adaptada para **segurança digital e hacking ético, redes, hardware e eletricidade básica**.
+[Explorar os guias](https://trenkiz17.github.io/trabalho-de-hack/#conteudos) · [Fazer o desafio](https://trenkiz17.github.io/trabalho-de-hack/#desafio)
 
-## Como abrir
+Uma trilha de oito leituras sobre hardware, redes, proteção de contas e eletricidade básica. Feita com HTML, CSS e JavaScript puro.
 
-Extraia o ZIP e abra `index.html` no navegador. Também funciona pelo **Live Server** do VS Code. Não há instalação de dependências.
+- Pesquise até dentro dos artigos, com ou sem acentos.
+- Marque leituras e filtre os guias pendentes. O navegador guarda apenas os identificadores dos guias lidos em `localStorage`. Se o armazenamento estiver indisponível, o progresso dura até recarregar.
+- Resolva quatro perguntas com explicações e refaça o desafio.
+- Simule corrente e potência pela Lei de Ohm. A atividade é teórica.
+- Prepare e copie uma mensagem de contato. O site não envia mensagens.
 
-## Estrutura
+## Rodar e conferir
 
-- `index.html` — páginas/seções e conteúdo visível.
-- `css/style.css` — estilos responsivos e efeitos visuais.
-- `js/script.js` — menu, animações, filtros, busca, guias, Lei de Ohm e formulário.
-- `assets/` — logo VNS.CO e ícone.
+Abra `index.html` ou execute `python -m http.server 8000` e acesse http://localhost:8000. Não há dependências de compilação.
 
-## Interações funcionais
+1. Busque “conexao” e abra o guia sobre downloads.
+2. Marque como lido, recarregue e ative “Só pendentes”. O guia deve desaparecer da lista.
+3. Complete o desafio e tente novamente. O placar deve recomeçar em zero.
+4. No simulador, confira que 6 V e 300 Ω resultam em 0,02 A.
 
-- Menu para celular; navegação pelas seções.
-- Filtro de conteúdos por categoria e busca instantânea.
-- Seis guias com textos introdutórios em janelas de leitura.
-- Calculadora didática da Lei de Ohm (corrente e potência) com exemplos.
-- Formulário que **prepara texto e permite copiá-lo**, sem enviar automaticamente.
-- Estrelas animadas com suporte à preferência de movimento reduzido.
-
-## Importante antes da publicação
-
-Este é um **site demonstrativo**. Não declara certificações, resultados, clientes ou serviços comprovados. Edite o texto conforme o que sua empresa realmente oferece. Nenhuma função executa hacking, varredura de rede ou coleta dados. O formulário **não tem backend nem e-mail configurado**. Adicione seu próprio canal de contato depois, se desejar.
-
-Segurança digital deve ser praticada somente com **autorização e dentro do escopo combinado**. Os materiais de eletricidade são introdutórios: não incentivam intervenção em instalações elétricas energizadas.
-
-## Personalizar
-
-Edite conteúdo e serviços em `index.html`; conteúdo dos 6 guias em `js/script.js`, dentro do objeto `guides`. As cores estão no topo de `css/style.css`.
+O conteúdo está em `index.html` e `js/script.js`. Estilos e adaptação para celulares ficam em `css/style.css`.
